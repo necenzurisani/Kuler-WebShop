@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuler | Početna - Računarska oprema i hardver</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="zaglavlje">
+        <div class="kontejner nav-flex">
+            <a href="index.html" class="logo">
+                <svg class="logo-ikona" viewBox="0 0 64 64" width="34" height="34" fill="none">
+                    <circle cx="32" cy="32" r="28" stroke="#0ea5e9" stroke-width="3.5"/>
+                    <g class="propeler-krilca" fill="#0ea5e9">
+                        <path d="M32 25 C34 11, 47 10, 44 21 C41 26, 36 27, 32 25 Z"/>
+                        <path d="M32 25 C34 11, 47 10, 44 21 C41 26, 36 27, 32 25 Z" transform="rotate(120 32 32)"/>
+                        <path d="M32 25 C34 11, 47 10, 44 21 C41 26, 36 27, 32 25 Z" transform="rotate(240 32 32)"/>
+                    </g>
+                    <circle cx="32" cy="32" r="6" fill="#0f1117" stroke="#f1f5f9" stroke-width="2.5"/>
+                </svg>
+                <span>KULER<span class="logo-domen">.RS</span></span>
+            </a>
+
+            <button class="mobilni-meni-dugme" onclick="prebaciMobilniMeni()" aria-label="Meni">&#9776;</button>
+
+            <nav id="glavniMeni" class="glavni-meni">
+                <a href="index.html" class="aktivan-link">Početna</a>
+                <a href="products.html">Proizvodi</a>
+                <a href="about.html">O nama</a>
+                <a href="contact.html">Kontakt</a>
+                <button class="dugme-korpa" onclick="otvoriKorpu()">Korpa (<span class="broj-korpa">0</span>)</button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero animacija-ulaz">
+        <div class="kontejner">
+            <span class="bedz pulsirajuci-bedz">ZIMSKA AKCIJA DO -20%</span>
+            <h1>Sklopi mašinu bez kompromisa</h1>
+            <p class="hero-opis">Odabrane komponente, brza isporuka i stručna podrška pri sklapanju tvoje nove gejming ili radne konfiguracije.</p>
+            <div class="hero-dugmad">
+                <a href="products.html" class="dugme-primarno link-dugme">Pogledaj ceo katalog</a>
+                <a href="#popusti" class="dugme-sekundarno link-dugme">Izdvojeni popusti</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="kontejner glavni-razmak">
+        <section class="sekcija-razmak traka-pogodnosti animacija-ulaz">
+            <div class="pogodnost-stavka">
+                <strong>Besplatna dostava</strong>
+                <span class="priguseno">Za sve porudžbine preko 15.000 RSD na teritoriji cele Srbije.</span>
+            </div>
+            <div class="pogodnost-stavka">
+                <strong>Pisana garancija</strong>
+                <span class="priguseno">Od 24 do 60 meseci ovlašćene garancije na sve komponente.</span>
+            </div>
+            <div class="pogodnost-stavka">
+                <strong>Provera kompatibilnosti</strong>
+                <span class="priguseno">Besplatno savetovanje naših servisera pre svake kupovine.</span>
+            </div>
+        </section>
+
+        <section id="popusti" class="sekcija-razmak">
+            <div class="zaglavlje-sekcije">
+                <h2>Nedeljni popusti na hardver</h2>
+                <a href="products.html" class="akcenat-link">Svi proizvodi &rarr;</a>
+            </div>
+            <div id="mrezaPopusta" class="grid-proizvoda"></div>
+        </section>
+
+        <section>
+            <div class="zaglavlje-sekcije">
+                <h2>Novosti i obaveštenja</h2>
+            </div>
+            <div class="grid-novosti">
+                <article class="kartica-novost">
+                    <span class="datum-novost">10. decembar 2026.</span>
+                    <h3>Stigla nova tura RTX 40 serije i Ryzen procesora</h3>
+                    <p class="tekst-opravdan">Dopunili smo lager najtraženijim modelima grafičkih karti i procesora za 1440p i 4K gejming. Svi artikli sa lagera dostupni su za slanje kurirskom službom istog radnog dana.</p>
+                </article>
+                <article class="kartica-novost">
+                    <span class="datum-novost">04. decembar 2026.</span>
+                    <h3>Besplatno sklapanje konfiguracija kupljenih kod nas</h3>
+                    <p class="tekst-opravdan">Ukoliko poručiš sve delove za računar u jednoj porudžbini, naš servisni tim u Kruševcu besplatno sklapa računar, sređuje kablove i testira stabilnost sistema pre slanja.</p>
+                </article>
+                <article class="kartica-novost">
+                    <span class="datum-novost">28. novembar 2026.</span>
+                    <h3>Produžena garancija na DDR5 memorije i NVMe diskove</h3>
+                    <p class="tekst-opravdan">U saradnji sa zvaničnim distributerima obezbedili smo do 5 godina garancije na odabrane Kingston i Samsung memorijske module i brze PCIe 4.0 diskove.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <div id="korpaOverlay" class="korpa-overlay" onclick="zatvoriKorpu()"></div>
+    <aside id="kliznaKorpa" class="klizna-korpa"></aside>
+
+    <footer class="futer">
+        <div class="kontejner futer-flex">
+            <p>&copy; 2026 Kuler Računarska Oprema — Topličina 1, Kruševac</p>
+            <p class="priguseno">Pon - Sub: 09:00 - 20:00 | info@kuler.rs</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

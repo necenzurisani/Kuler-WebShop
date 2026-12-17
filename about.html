@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuler | O nama</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="zaglavlje">
+        <div class="kontejner nav-flex">
+            <a href="index.html" class="logo">
+                <svg class="logo-ikona" viewBox="0 0 64 64" width="34" height="34" fill="none">
+                    <circle cx="32" cy="32" r="28" stroke="#0ea5e9" stroke-width="3.5"/>
+                    <g class="propeler-krilca" fill="#0ea5e9">
+                        <path d="M32 25 C34 11, 47 10, 44 21 C41 26, 36 27, 32 25 Z"/>
+                        <path d="M32 25 C34 11, 47 10, 44 21 C41 26, 36 27, 32 25 Z" transform="rotate(120 32 32)"/>
+                        <path d="M32 25 C34 11, 47 10, 44 21 C41 26, 36 27, 32 25 Z" transform="rotate(240 32 32)"/>
+                    </g>
+                    <circle cx="32" cy="32" r="6" fill="#0f1117" stroke="#f1f5f9" stroke-width="2.5"/>
+                </svg>
+                <span>KULER<span class="logo-domen">.RS</span></span>
+            </a>
+
+            <button class="mobilni-meni-dugme" onclick="prebaciMobilniMeni()" aria-label="Meni">&#9776;</button>
+
+            <nav id="glavniMeni" class="glavni-meni">
+                <a href="index.html">Početna</a>
+                <a href="products.html">Proizvodi</a>
+                <a href="about.html" class="aktivan-link">O nama</a>
+                <a href="contact.html">Kontakt</a>
+                <button class="dugme-korpa" onclick="otvoriKorpu()">Korpa (<span class="broj-korpa">0</span>)</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="kontejner glavni-razmak animacija-ulaz">
+        <div class="onama-hero">
+            <span class="bedz">NAŠA PRIČA</span>
+            <h1>Od male servisne radionice u Kruševcu do omiljenog mesta za hardver entuzijaste</h1>
+        </div>
+
+        <div class="kartica-panel">
+            <h3>Istorijat prodavnice Kuler</h3>
+            <p class="tekst-opravdan" style="margin-top: 12px;">Prodavnica računarske opreme <strong>Kuler</strong> osnovana je 2019. godine iz iskrene strasti prema hardveru, dijagnostici i sklapanju pouzdanih računarskih sistema. Sve je započelo u malom lokalu u Topličinoj ulici u Kruševcu, neposredno pored Gimnazije, gde smo učenicima, studentima i lokalnim gejmerima pomagali da unaprede stare konfiguracije, zamene termalne paste i odaberu komponente koje daju najbolji odnos cene i performansi.</p>
+            <p class="tekst-opravdan" style="margin-top: 14px;">Kroz godine predanog rada i stotine sklopljenih računara, dobar glas se brzo proširio i van Rasinskog okruga. Kupci su prepoznali da kod nas ne dobijaju samo fabrički zapakovanu kutiju, već iskrenu tehničku preporuku oko kompatibilnosti procesora, matičnih ploča, napajanja i protoka vazduha u kućištu. Danas isporučujemo komponente širom Srbije, ali ostajemo verni pravilu sa početka: svaku mašinu testiramo i sklapamo sa istom pažnjom kao da je pravimo za sopstveni sto.</p>
+        </div>
+
+        <div class="grid-vrednosti">
+            <div class="kartica-panel">
+                <h4>100% Proveren hardver</h4>
+                <p class="priguseno tekst-opravdan">Sarađujemo isključivo sa ovlašćenim uvoznicima i distributerima, uz fiskalni račun i pisanu garanciju za svaku kupljenu komponentu.</p>
+            </div>
+            <div class="kartica-panel">
+                <h4>Stručna podrška</h4>
+                <p class="priguseno tekst-opravdan">Nisi siguran da li hladnjak staje u kućište ili da li je napajanje dovoljno snažno za novu grafičku kartu? Naš tim proverava sve pre slanja.</p>
+            </div>
+            <div class="kartica-panel">
+                <h4>Brza i bezbedna isporuka</h4>
+                <p class="priguseno tekst-opravdan">Porudžbine evidentirane radnim danima do 15 časova šaljemo istog dana kurirskom službom, dodatno zaštićene u antistatik ambalaži.</p>
+            </div>
+        </div>
+    </main>
+
+    <div id="korpaOverlay" class="korpa-overlay" onclick="zatvoriKorpu()"></div>
+    <aside id="kliznaKorpa" class="klizna-korpa"></aside>
+
+    <footer class="futer">
+        <div class="kontejner futer-flex">
+            <p>&copy; 2026 Kuler Računarska Oprema — Topličina 1, Kruševac</p>
+            <p class="priguseno">Pon - Sub: 09:00 - 20:00 | info@kuler.rs</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

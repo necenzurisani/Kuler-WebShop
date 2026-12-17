@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuler | Proizvodi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="zaglavlje">
+        <div class="kontejner nav-flex">
+            <a href="index.html" class="logo">
+                <svg class="logo-ikona" viewBox="0 0 64 64" width="34" height="34" fill="none">
+                    <circle cx="32" cy="32" r="28" stroke="#0ea5e9" stroke-width="3.5"/>
+                    <g class="propeler-krilca" fill="#0ea5e9">
+                        <path d="M32 25 C34 11, 47 10, 44 21 C41 26, 36 27, 32 25 Z"/>
+                        <path d="M32 25 C34 11, 47 10, 44 21 C41 26, 36 27, 32 25 Z" transform="rotate(120 32 32)"/>
+                        <path d="M32 25 C34 11, 47 10, 44 21 C41 26, 36 27, 32 25 Z" transform="rotate(240 32 32)"/>
+                    </g>
+                    <circle cx="32" cy="32" r="6" fill="#0f1117" stroke="#f1f5f9" stroke-width="2.5"/>
+                </svg>
+                <span>KULER<span class="logo-domen">.RS</span></span>
+            </a>
+
+            <button class="mobilni-meni-dugme" onclick="prebaciMobilniMeni()" aria-label="Meni">&#9776;</button>
+
+            <nav id="glavniMeni" class="glavni-meni">
+                <a href="index.html">Početna</a>
+                <a href="products.html" class="aktivan-link">Proizvodi</a>
+                <a href="about.html">O nama</a>
+                <a href="contact.html">Kontakt</a>
+                <button class="dugme-korpa" onclick="otvoriKorpu()">Korpa (<span class="broj-korpa">0</span>)</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="kontejner glavni-deo">
+        <aside class="filteri animacija-ulaz">
+            <h3>Pretraga</h3>
+            <input type="text" id="poljePretrage" placeholder="Naziv dela..." class="input-polje" style="margin-bottom: 20px;">
+
+            <h3>Kategorije</h3>
+            <ul id="listaKategorija" class="filter-lista"></ul>
+
+            <h3>Proizvođači</h3>
+            <select id="selectProizvodjac" class="input-polje" style="margin-bottom: 20px;">
+                <option value="svi">Svi proizvođači</option>
+            </select>
+
+            <button class="dugme-sekundarno pun-sirina" onclick="otvoriAdmin()">Admin CRUD panel</button>
+        </aside>
+
+        <section class="proizvodi-sekcija">
+            <div class="zaglavlje-sekcije">
+                <h2 id="naslovKategorije">Svi proizvodi</h2>
+                <div class="sortiranje-kontrole">
+                    <span id="brojRezultata" class="priguseno"></span>
+                    <div class="sortiranje-grupa">
+                        <label for="selectSortiranje" class="priguseno">Sortiraj:</label>
+                        <select id="selectSortiranje" class="input-polje select-sortiranje">
+                            <option value="podrazumevano">Podrazumevano</option>
+                            <option value="cena-rastuce">Cena: rastuće</option>
+                            <option value="cena-opadajuce">Cena: opadajuće</option>
+                            <option value="naziv-az">Naziv: A – Š</option>
+                            <option value="naziv-za">Naziv: Š – A</option>
+                            <option value="stanje-opadajuce">Na stanju: najviše prvo</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div id="mrezaProizvoda" class="grid-proizvoda"></div>
+        </section>
+    </main>
+
+    <div id="modalDetalji" class="modal">
+        <div class="modal-sadrzaj veliki-modal">
+            <span class="zatvori" onclick="zatvoriModal('modalDetalji')">&times;</span>
+            <div id="sadrzajDetalja"></div>
+        </div>
+    </div>
+
+    <div id="modalAdmin" class="modal">
+        <div class="modal-sadrzaj veliki-modal">
+            <span class="zatvori" onclick="zatvoriModal('modalAdmin')">&times;</span>
+            <h2>Administracija (CRUD nad bazom)</h2>
+            
+            <div class="admin-grid">
+                <div>
+                    <h3>1. Dodaj novi proizvod (Create)</h3>
+                    <form id="formaNoviProizvod" class="forma-blok" style="margin-bottom: 25px;">
+                        <input type="text" id="noviNaziv" placeholder="Naziv proizvoda" required class="input-polje">
+                        <input type="number" id="novaCena" min="100" placeholder="Cena u RSD" required class="input-polje">
+                        <input type="number" id="novoStanje" min="1" placeholder="Količina na stanju" required class="input-polje">
+                        <input type="url" id="novaSlika" placeholder="URL slike (https://...)" class="input-polje">
+                        <input type="text" id="noveSpec" placeholder="Specifikacije (npr. 16GB, 3600MHz)" required class="input-polje">
+                        <div class="textarea-omotac">
+                            <textarea id="noviOpis" rows="3" maxlength="250" placeholder="Kratak opis proizvoda" class="input-polje textarea-ogranicena textarea-admin"></textarea>
+                            <span id="brojacNoviOpis" class="brojac-karaktera">0 / 250</span>
+                        </div>
+                        <select id="novaKatSelect" class="input-polje" required></select>
+                        <select id="noviProizSelect" class="input-polje" required></select>
+                        <button type="submit" class="dugme-primarno">Dodaj u bazu</button>
+                    </form>
+
+                    <h3>3. Evidencija porudžbina</h3>
+                    <div id="listaPorudzbina"></div>
+                </div>
+
+                <div>
+                    <h3>2. Upravljanje proizvodima (Update / Delete)</h3>
+                    <div id="adminListaProizvoda"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="korpaOverlay" class="korpa-overlay" onclick="zatvoriKorpu()"></div>
+    <aside id="kliznaKorpa" class="klizna-korpa"></aside>
+
+    <footer class="futer">
+        <div class="kontejner futer-flex">
+            <p>&copy; 2026 Kuler Računarska Oprema — Topličina 1, Kruševac</p>
+            <p class="priguseno">Pon - Sub: 09:00 - 20:00 | info@kuler.rs</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
